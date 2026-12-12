@@ -1,0 +1,18 @@
+{
+  "lcd": "#b7d5d4",
+  "lcdInk": "#183a43",
+  "metal": "#b7bcbd",
+  "background": "#383d3e",
+  "font": "Arial, Helvetica, sans-serif",
+  "fontScale": "standard",
+  "spacing": "standard",
+  "lcdBorder": "standard",
+  "layout": "balanced",
+  "showClock": true,
+  "showBattery": true,
+  "showResolution": true,
+  "showCameraLabels": true,
+  "showBranding": true,
+  "showModeBar": true,
+  "reducedMotion": false
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f0f2f1"/>
+      <stop offset=".5" stop-color="#b7bcbd"/>
+      <stop offset="1" stop-color="#929a9c"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="0" y2="1">
+      <stop stop-color="#d0e4dd"/>
+      <stop offset="1" stop-color="#a8c9c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#3c4243"/>
+  <path d="M0 470h1200v160H0z" fill="#303637"/>
+  <text x="78" y="103" fill="#d9dedc" font-family="monospace" font-size="18" letter-spacing="5">PERSONAL ARCHIVE / AUDIOVISUAL DIARY</text>
+  <text x="75" y="236" fill="#f3f4f3" font-family="sans-serif" font-size="78" font-weight="700" letter-spacing="-4">RUIIDOTIBIO</text>
+  <text x="80" y="286" fill="#c6cecd" font-family="monospace" font-size="20">DIGITAL CAMERA ARCHIVE / MONTERREY, MÉXICO</text>
+  <text x="80" y="340" fill="#c6cecd" font-family="monospace" font-size="17">NO SÉ EXACTAMENTE QUÉ ESTOY HACIENDO,</text>
+  <text x="80" y="370" fill="#c6cecd" font-family="monospace" font-size="17">PERO QUIERO DOCUMENTARLO.</text>
+  <g transform="translate(740 114)">
+    <rect x="0" y="29" width="370" height="250" rx="21" fill="url(#metal)" stroke="#747e80" stroke-width="3"/>
+    <path d="M73 30l25-31h93l30 31" fill="url(#metal)" stroke="#747e80" stroke-width="3"/>
+    <rect x="31" y="65" width="232" height="170" rx="3" fill="#161d1f" stroke="#495354" stroke-width="5"/>
+    <rect x="40" y="74" width="214" height="151" fill="url(#screen)"/>
+    <path d="M51 88h50M51 99h88M51 189h81" stroke="#345f68" stroke-width="3" opacity=".65"/>
+    <text x="53" y="127" fill="#1e4651" font-family="monospace" font-size="17" letter-spacing="2">PLAY  --/--/--</text>
+    <text x="53" y="160" fill="#1e4651" font-family="monospace" font-size="18" font-weight="bold">RUIIDOTIBIO</text>
+    <circle cx="312" cy="118" r="33" fill="#8d9698" stroke="#505a5c" stroke-width="4"/>
+    <circle cx="312" cy="118" r="18" fill="#273f45"/>
+    <circle cx="337" cy="198" r="7" fill="#8e4d43"/>
+    <circle cx="15" cy="44" r="5" fill="#7b8486"/>
+    <circle cx="355" cy="44" r="5" fill="#7b8486"/>
+    <circle cx="15" cy="265" r="5" fill="#7b8486"/>
+    <circle cx="355" cy="265" r="5" fill="#7b8486"/>
+  </g>
+  <text x="80" y="558" fill="#b8c2c1" font-family="monospace" font-size="14" letter-spacing="3">A PERSONAL ARCHIVE / ONLINE DOCUMENTING LIFE</text>
+</svg>

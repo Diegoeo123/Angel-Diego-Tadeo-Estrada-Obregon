@@ -1,0 +1,65 @@
+[
+  {
+    "id": "nav-camera",
+    "pageId": "camera",
+    "label": "CAMERA",
+    "visible": true,
+    "order": 0
+  },
+  {
+    "id": "nav-about",
+    "pageId": "about",
+    "label": "ABOUT",
+    "visible": true,
+    "order": 1
+  },
+  {
+    "id": "nav-album",
+    "pageId": "album",
+    "label": "ALBUM",
+    "visible": true,
+    "order": 2
+  },
+  {
+    "id": "nav-video",
+    "pageId": "video",
+    "label": "VIDEO",
+    "visible": true,
+    "order": 3
+  },
+  {
+    "id": "nav-music",
+    "pageId": "music",
+    "label": "MUSIC",
+    "visible": true,
+    "order": 4
+  },
+  {
+    "id": "nav-art",
+    "pageId": "art",
+    "label": "ART",
+    "visible": true,
+    "order": 5
+  },
+  {
+    "id": "nav-projects",
+    "pageId": "projects",
+    "label": "PROJECTS",
+    "visible": true,
+    "order": 6
+  },
+  {
+    "id": "nav-notes",
+    "pageId": "notes",
+    "label": "NOTES",
+    "visible": true,
+    "order": 7
+  },
+  {
+    "id": "nav-contact",
+    "pageId": "contact",
+    "label": "CONTACT",
+    "visible": true,
+    "order": 8
+  }
+]
