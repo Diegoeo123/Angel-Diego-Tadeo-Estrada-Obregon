@@ -20,11 +20,12 @@ http.createServer(async(q,r)=>{try{
  if(![`127.0.0.1:${PORT}`,`localhost:${PORT}`].includes(q.headers.host))return json(r,403,{error:'host no permitido'});
  if(m!=='GET'&&(!ORIGINS.includes(q.headers.origin)||q.headers['x-rcc']!=='1'))return json(r,403,{error:'origen no permitido'});
  if(p==='/'){r.writeHead(302,{location:'/admin'});return r.end()}
+ if(p==='/__edit.js')return file(r,path.join(__dirname,'edit.js'));
  if(p==='/admin')return file(r,path.join(__dirname,'admin.html'));
  if(p==='/preview'){r.writeHead(302,{location:'/preview/'});return r.end()}
  if(p==='/preview/content.json')return file(r,CF);
  if(p.startsWith('/preview/media/'))return file(r,safe(MD,p.slice(15)));
- if(p.startsWith('/preview/')){let f=safe(SITE,p.slice(9)||'index.html');if(f&&fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');return file(r,f)}
+ if(p.startsWith('/preview/')){let f=safe(SITE,p.slice(9)||'index.html');if(f&&fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(f&&f.endsWith('index.html')&&fs.existsSync(f)){r.writeHead(200,{'content-type':MIME['.html'],'cache-control':'no-store'});return r.end(fs.readFileSync(f,'utf8').replace('</body>','<script src="/__edit.js"></script></body>'))}return file(r,f)}
  if(p.startsWith('/media/'))return file(r,safe(MD,p.slice(7)));
  if(p==='/api/content'&&m==='GET')return file(r,CF);
  if(p==='/api/export'){r.writeHead(200,{'content-type':'application/json','content-disposition':'attachment; filename="ruiidotibio-content.json"'});return r.end(fs.readFileSync(CF))}

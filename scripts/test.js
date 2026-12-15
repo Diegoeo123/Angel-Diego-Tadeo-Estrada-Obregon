@@ -5,7 +5,7 @@ const B='http://127.0.0.1:4174',H={origin:B,'x-rcc':'1'};let fail=0;
 const t=(n,c)=>{console.log((c?'OK   ':'FALLA ')+n);if(!c)fail=1};
 setTimeout(async()=>{try{
  t('/admin responde',(await fetch(B+'/admin')).status===200);
- t('/preview/ responde',(await fetch(B+'/preview/')).status===200);
+ const pv=await fetch(B+'/preview/');t('/preview/ responde con modo edición',pv.status===200&&(await pv.text()).includes('__edit.js'));
  const c=await (await fetch(B+'/api/content')).json();t('content.json válido',c.sections.length>5);
  t('PUT sin origen rechazado',(await fetch(B+'/api/content',{method:'PUT',body:'{}'})).status===403);
  t('PUT con origen ajeno rechazado',(await fetch(B+'/api/content',{method:'PUT',body:'{}',headers:{origin:'http://evil.com','x-rcc':'1'}})).status===403);

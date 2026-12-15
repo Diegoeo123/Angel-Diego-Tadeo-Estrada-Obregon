@@ -20,3 +20,8 @@ Borradores (`draft`) nunca salen en el build. Exportar/Importar maneja el JSON; 
 
 ## Seguridad
 Servidor en 127.0.0.1; verifica Host, Origin y cabecera propia en escrituras; rutas protegidas contra traversal; el build falla si detecta archivos privados.
+
+## Modo cámara y modo edición
+- **CAM:** pulsa MODE hasta ver ◉ CAM. OK toma la foto con filtro de cámara antigua; OK otra vez la descarga; MENU vuelve. ZOOM da zoom digital. Sin cámara, OK abre el selector de fotos.
+- **Modo edición (solo tú):** `npm run admin` → http://127.0.0.1:4174/preview/ → botón "✎ EDITAR". Cambia textos, enlaces, imágenes y GIF de lo que ves en la cámara y pulsa Guardar. Ese código no se incluye en `dist/`, así que el sitio publicado no tiene forma de editarse.
+- Para colaborar con Copilot, usa `COPILOT_NOTES.md`.
