@@ -7,16 +7,20 @@ const tag=x=>x.status==='draft'?' [BORRADOR]':'',pad=n=>String(n).padStart(4,'0'
 const entries=s=>s?[...kids(s.id).map(k=>({s:k,t:k.title+tag(k)})),...(s.items||[]).map((it,i)=>({it,i,t:it.title+tag(it)}))]
  :C.sections.filter(x=>!x.parent).map(k=>({s:k,t:k.title+tag(k)}));
 const isGrid=s=>s&&s.kind==='album'&&!kids(s.id).length;
+const emptyLabel=s=>s.id==='music'?'NO TRACKS':s.kind==='album'?'NO FILES':s.kind==='video'?'NO VIDEO FILES':s.kind==='notes'?'EMPTY NOTE':'EMPTY';
+const emptyState=s=>`<p class="empty" role="status">${emptyLabel(s)}</p>`;
 const safeUrl=u=>/^(https?:|mailto:)/i.test(u||'');
 const txt=t=>E(t).replace(/\n/g,'<br>');
 function embed(u){const y=/(?:youtu\.be\/|v=)([\w-]{11})/.exec(u);return y?`<iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen></iframe>`:`<video controls preload="none" src="${E(u)}"></video>`}
 function cover(s){return `<div class="cover"><h2>${E(C.meta.title)}</h2><small>${E(C.meta.subtitle)}</small><p>${txt(s.intro)}</p><small>OK = ENTRAR</small></div>`}
 function list(s){const en=entries(s);sel=Math.max(0,Math.min(en.length-1,sel));
  const head=s&&s.intro?`<p>${txt(s.intro)}</p>`:'';
+ if(!en.length)return head+emptyState(s);
  if(isGrid(s))return head+`<div class="grid">${en.map((e,i)=>`<div class="g${i===sel?' sel':''}" style="--i:${i}"><img loading="lazy" alt="${E(e.it.title)}" src="${E(e.it.thumb||e.it.img)}"></div>`).join('')}</div><p>${E(en[sel]?.t||'')}</p>`;
  return head+`<ul>${en.map((e,i)=>`<li class="${i===sel?'sel':''}">${e.s?'▸ ':'· '}${E(e.t)}</li>`).join('')}</ul>`}
 function detail(s,it){const w=Math.min(100,zoom*33);
- return `<h3>${E(it.title)}${tag(it)}</h3>`+(it.img?(vid&&it.url?embed(it.url):`<img loading="lazy" style="width:${w}%" alt="" src="${E(it.img)}">`):vid&&it.url?embed(it.url):'')+`<p>${txt(it.text)}</p>`+
+ const body=it.text?`<p>${txt(it.text)}</p>`:s.id==='music'?emptyState(s):'';
+ return `<h3>${E(it.title)}${tag(it)}</h3>`+(it.img?(vid&&it.url?embed(it.url):`<img loading="lazy" style="width:${w}%" alt="" src="${E(it.img)}">`):vid&&it.url?embed(it.url):'')+body+
  (it.url?`<p>${s.kind==='video'?(vid?'':'OK = CARGAR VIDEO'):safeUrl(it.url)?'OK = ABRIR ENLACE':''}</p>`:'')+`<p>◀ ${item+1}/${s.items.length} ▶</p>`}
 function render(){const L=$('#lcd');document.body.classList.toggle('on',on);if(!on){L.innerHTML='';return}
  if(boot){L.innerHTML='<div class="boot"><h2>'+E(C.meta.title)+'</h2><small>'+E(C.meta.subtitle)+'</small><div class="ld"><i></i></div></div>';return}

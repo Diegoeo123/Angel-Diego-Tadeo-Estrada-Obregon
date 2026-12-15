@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "RUIIDOTIBIO",
-  "subtitle": "DIGITAL LIFE ARCHIVE"
+  "subtitle": "no mas los que saben"
  },
  "theme": {
   "body": "#c9cbcf",
@@ -13,260 +13,254 @@
  "sections": [
   {
    "id": "camera",
-   "title": "CAMERA",
+   "title": "RUIIDOTIBIO",
    "kind": "cover",
    "status": "published",
    "parent": "",
-   "intro": "Una cámara vieja con fragmentos de mi vida. Texto provisional: reemplázalo desde el Control Center.",
+   "intro": "Diego, es un pendejo...\n\nTambién es el tibio, el ruidotibio o simplemente alguien que guarda demasiadas cosas.\n\nRUIIDOTIBIO es un archivo personal. Una colección de imágenes, música, proyectos, personas, intereses y fragmentos de una vida que sigue pasando.\n\nNo tiene un orden demasiado claro ni pretende tenerlo. Algunas cosas se quedan, otras aparecen y otras probablemente no vuelvan a encontrarse.\n\nEn fin, aquí está.\n\nno borrar. quién sabe cuándo vuelva a encontrar esto.",
    "items": []
   },
   {
    "id": "about",
-   "title": "ABOUT",
+   "title": "ABOUT / OWNER INFORMATION",
    "kind": "text",
    "status": "published",
    "parent": "",
-   "intro": "Quién soy.",
+   "intro": "Diego Estrada.\n\nA veces el tibio, a veces el ruidotibio. Una persona con demasiadas cosas en la cabeza y una tendencia bastante particular a empezar proyectos.\n\nEste espacio reúne algunas de las cosas que forman parte de su vida: lo que escucha, lo que hace, lo que aprende, lo que crea y aquello que simplemente le parece digno de guardar.\n\nNo es una biografía completa. Tampoco intenta explicar demasiado.",
    "items": [
     {
-     "id": "a1",
-     "title": "Hola",
-     "text": "Texto provisional. Cuenta aquí quién eres, qué te mueve y qué guardas en esta cámara.",
+     "id": "owner-name",
+     "title": "OWNER_NAME",
+     "text": "Diego Estrada.",
+     "status": "published"
+    },
+    {
+     "id": "alias-01",
+     "title": "ALIAS_01",
+     "text": "El tibio.",
+     "status": "published"
+    },
+    {
+     "id": "alias-02",
+     "title": "ALIAS_02",
+     "text": "Ruidotibio.",
+     "status": "published"
+    },
+    {
+     "id": "description-pending",
+     "title": "THREE-WORD DESCRIPTION",
+     "text": "PENDING",
+     "status": "published"
+    },
+    {
+     "id": "profile-photo-pending",
+     "title": "PROFILE PHOTO",
+     "text": "NOT UPLOADED",
      "status": "published"
     }
    ]
   },
   {
    "id": "album",
-   "title": "ALBUM",
+   "title": "PHOTO ALBUM / MEMORY CARD",
    "kind": "list",
    "status": "published",
    "parent": "",
-   "intro": "Fotografías organizadas en álbumes.",
+   "intro": "Una colección de fotografías sin demasiadas explicaciones.\n\nPersonas, lugares, momentos y cosas que terminaron guardadas en la memoria. No todas las imágenes necesitan una historia; algunas simplemente merecen quedarse.",
    "items": []
   },
   {
-   "id": "album-01",
-   "title": "Álbum 01",
+   "id": "album-everyday",
+   "title": "EVERYDAY",
    "kind": "album",
    "status": "published",
    "parent": "album",
-   "intro": "",
-   "items": [
-    {
-     "id": "p1",
-     "title": "Foto 001",
-     "text": "Pie de foto provisional.",
-     "img": "media/demo-1.svg",
-     "status": "published"
-    },
-    {
-     "id": "p2",
-     "title": "Foto 002",
-     "text": "Pie de foto provisional.",
-     "img": "media/demo-2.svg",
-     "status": "published"
-    },
-    {
-     "id": "p3",
-     "title": "Foto 003",
-     "text": "Pie de foto provisional.",
-     "img": "media/demo-3.svg",
-     "status": "published"
-    }
-   ]
+   "intro": "Cosas que pasan mientras no está pasando nada.",
+   "items": []
   },
   {
-   "id": "album-02",
-   "title": "Álbum 02",
+   "id": "album-people",
+   "title": "PEOPLE",
    "kind": "album",
    "status": "published",
    "parent": "album",
-   "intro": "",
-   "items": [
-    {
-     "id": "p4",
-     "title": "Foto 004",
-     "text": "Pie de foto provisional.",
-     "img": "media/demo-4.svg",
-     "status": "published"
-    },
-    {
-     "id": "p5",
-     "title": "Foto 005",
-     "text": "Pie de foto provisional.",
-     "img": "media/demo-5.svg",
-     "status": "published"
-    },
-    {
-     "id": "p6",
-     "title": "Foto 006",
-     "text": "Pie de foto provisional.",
-     "img": "media/demo-6.svg",
-     "status": "published"
-    }
-   ]
+   "intro": "Personas que aparecen en el archivo.",
+   "items": []
+  },
+  {
+   "id": "album-places",
+   "title": "PLACES",
+   "kind": "album",
+   "status": "published",
+   "parent": "album",
+   "intro": "Lugares que quedaron registrados.",
+   "items": []
+  },
+  {
+   "id": "album-misc",
+   "title": "MISC. FILES",
+   "kind": "album",
+   "status": "published",
+   "parent": "album",
+   "intro": "Fotografías que no encontraron otra carpeta.",
+   "items": []
+  },
+  {
+   "id": "album-self-timer",
+   "title": "SELF TIMER",
+   "kind": "album",
+   "status": "published",
+   "parent": "album",
+   "intro": "Fotografías del propietario de la cámara.",
+   "items": []
   },
   {
    "id": "video",
-   "title": "VIDEO",
+   "title": "VIDEO / REC MODE",
    "kind": "video",
    "status": "published",
    "parent": "",
-   "intro": "Vlogs y videos. OK carga el video; nunca se reproduce solo.",
-   "items": [
-    {
-     "id": "v1",
-     "title": "Vlog 01",
-     "text": "Agrega una URL de YouTube o sube un archivo de video desde el Control Center.",
-     "img": "media/demo-7.svg",
-     "url": "",
-     "status": "published"
-    },
-    {
-     "id": "v2",
-     "title": "Vlog 02",
-     "text": "Descripción provisional.",
-     "img": "media/demo-8.svg",
-     "url": "",
-     "status": "published"
-    }
-   ]
+   "intro": "Pequeños registros en movimiento.\n\nVideos que conservan algo más que una imagen: sonidos, situaciones y fragmentos que vale la pena volver a mirar.",
+   "items": []
   },
   {
    "id": "music",
-   "title": "MUSIC",
+   "title": "MUSIC / SOUND FILES",
    "kind": "list",
    "status": "published",
    "parent": "",
-   "intro": "Música, artistas y descubrimientos.",
+   "intro": "Una selección de música que acompaña este archivo.\n\nArtistas, canciones y sonidos que aparecen constantemente por aquí. Algunas canciones se quedan por mucho tiempo; otras simplemente llegan en el momento indicado.",
    "items": [
     {
-     "id": "m1",
-     "title": "Artista 1",
-     "text": "Por qué me gusta. Texto provisional.",
+     "id": "music-nsqk",
+     "title": "Nsqk",
+     "text": "",
      "status": "published"
     },
     {
-     "id": "m2",
-     "title": "Artista 2",
-     "text": "Descubrimiento reciente. Texto provisional.",
+     "id": "music-dillom",
+     "title": "Dillom",
+     "text": "",
+     "status": "published"
+    },
+    {
+     "id": "music-rusowsky",
+     "title": "Rusowsky",
+     "text": "",
+     "status": "published"
+    },
+    {
+     "id": "music-latin-mafia",
+     "title": "Latin Mafia",
+     "text": "",
+     "status": "published"
+    },
+    {
+     "id": "music-c-tangana",
+     "title": "C. Tangana",
+     "text": "",
+     "status": "published"
+    },
+    {
+     "id": "music-carolina-durante",
+     "title": "Carolina Durante",
+     "text": "",
+     "status": "published"
+    },
+    {
+     "id": "music-ralphie-choo",
+     "title": "Ralphie Choo",
+     "text": "",
      "status": "published"
     }
    ]
   },
   {
    "id": "art",
-   "title": "ART",
+   "title": "ART / CREATIVE ACTIVITIES",
    "kind": "list",
    "status": "published",
    "parent": "",
-   "intro": "Lo que hago con las manos y el cuerpo.",
+   "intro": "Algunas cosas que Diego hace, aprende y desarrolla por curiosidad.\n\nNo necesariamente tienen una relación entre sí. Son distintas formas de experimentar, crear y encontrar algo que valga la pena continuar.",
    "items": [
     {
-     "id": "r1",
-     "title": "Teatro",
-     "text": "Texto provisional.",
+     "id": "art-theatre-acting",
+     "title": "THEATRE / ACTING",
+     "text": "El teatro y la actuación forman parte de su recorrido creativo. Un espacio para explorar personajes, trabajar con otras personas y llevar historias al escenario.",
      "status": "published"
     },
     {
-     "id": "r2",
-     "title": "Actuación",
-     "text": "Texto provisional.",
+     "id": "art-music-guitar",
+     "title": "MUSIC / GUITAR",
+     "text": "La guitarra y la música como un proceso de aprendizaje y experimentación. Canciones, acordes y nuevas formas de expresar ideas.",
      "status": "published"
     },
     {
-     "id": "r3",
-     "title": "Cine",
-     "text": "Texto provisional.",
-     "status": "published"
-    },
-    {
-     "id": "r4",
-     "title": "Escritura",
-     "text": "Texto provisional.",
-     "status": "published"
-    },
-    {
-     "id": "r5",
-     "title": "Fotografía",
-     "text": "Texto provisional.",
-     "status": "published"
-    },
-    {
-     "id": "r6",
-     "title": "Guitarra",
-     "text": "Texto provisional.",
+     "id": "art-web-digital",
+     "title": "WEB / DIGITAL CREATION",
+     "text": "Creación de sitios web y experimentación con interfaces, herramientas digitales y proyectos propios.",
      "status": "published"
     }
    ]
   },
   {
    "id": "projects",
-   "title": "PROJECTS",
+   "title": "PROJECTS / WORK IN PROGRESS",
    "kind": "list",
    "status": "published",
    "parent": "",
-   "intro": "Archivo de proyectos personales.",
+   "intro": "Ideas que en algún momento dejaron de ser solamente ideas.\n\nProyectos personales, experimentos y cosas que Diego ha decidido construir. Algunos siguen en desarrollo; otros forman parte del camino.",
    "items": [
     {
-     "id": "j1",
-     "title": "Proyecto 1",
-     "text": "Descripción provisional.",
-     "url": "",
+     "id": "project-theatre-acting",
+     "title": "THEATRE & ACTING",
+     "text": "Experiencias escénicas y trabajo actoral. Una parte importante de su exploración artística, desde el aprendizaje teatral hasta la interpretación de personajes.",
      "status": "published"
     },
     {
-     "id": "j2",
-     "title": "Proyecto 2",
-     "text": "Descripción provisional.",
-     "url": "",
+     "id": "project-misil-lab-pro",
+     "title": "MISIL LAB PRO",
+     "text": "Un proyecto de edición de video experimental. Una herramienta propia desarrollada para explorar el montaje, el procesamiento audiovisual y las posibilidades de la edición digital.\n\nPROJECT ARCHIVE",
      "status": "published"
     }
    ]
   },
   {
    "id": "notes",
-   "title": "NOTES",
+   "title": "NOTES / UNSAVED THOUGHTS",
    "kind": "notes",
    "status": "published",
    "parent": "",
-   "intro": "Pensamientos y diario.",
-   "items": [
-    {
-     "id": "n1",
-     "title": "Nota 001",
-     "text": "Texto provisional de diario.",
-     "status": "published"
-    },
-    {
-     "id": "n2",
-     "title": "Nota 002",
-     "text": "Otro pensamiento provisional.",
-     "status": "published"
-    }
-   ]
+   "intro": "Un espacio para escribir cosas que no necesariamente necesitan convertirse en algo más.\n\nPensamientos, frases, ideas sueltas y anotaciones. Algunas tendrán sentido después. Otras probablemente no.",
+   "items": []
   },
   {
    "id": "contact",
-   "title": "CONTACT",
+   "title": "CONTACT / EXTERNAL LINKS",
    "kind": "contact",
    "status": "published",
    "parent": "",
-   "intro": "Redes y contacto.",
+   "intro": "Otros lugares donde encontrar a Diego.\n\nLa cámara no tiene todo guardado.",
    "items": [
     {
-     "id": "c1",
-     "title": "Correo",
-     "text": "Reemplaza este dato.",
-     "url": "",
+     "id": "contact-instagram",
+     "title": "INSTAGRAM",
+     "text": "",
+     "url": "https://www.instagram.com/diegoeo._?bqrl=MXRwZDlkOHRyeTJkMw%3D%3D&utm_source=qr",
      "status": "published"
     },
     {
-     "id": "c2",
-     "title": "Instagram",
-     "text": "Reemplaza este dato.",
-     "url": "",
+     "id": "contact-youtube",
+     "title": "YOUTUBE",
+     "text": "",
+     "url": "https://www.youtube.com/@DiegoEO_",
+     "status": "published"
+    },
+    {
+     "id": "contact-tiktok",
+     "title": "TIKTOK",
+     "text": "",
+     "url": "https://www.tiktok.com/@diegoeo_?_r=1&_t=ZS-9CEsS2eCDax",
      "status": "published"
     }
    ]
