@@ -1,0 +1,275 @@
+{
+ "meta": {
+  "title": "RUIIDOTIBIO",
+  "subtitle": "DIGITAL LIFE ARCHIVE"
+ },
+ "theme": {
+  "body": "#c9cbcf",
+  "plastic": "#25272b",
+  "lcd": "#a9c8e6",
+  "ink": "#0b2a4a",
+  "font": "mono"
+ },
+ "sections": [
+  {
+   "id": "camera",
+   "title": "CAMERA",
+   "kind": "cover",
+   "status": "published",
+   "parent": "",
+   "intro": "Una cámara vieja con fragmentos de mi vida. Texto provisional: reemplázalo desde el Control Center.",
+   "items": []
+  },
+  {
+   "id": "about",
+   "title": "ABOUT",
+   "kind": "text",
+   "status": "published",
+   "parent": "",
+   "intro": "Quién soy.",
+   "items": [
+    {
+     "id": "a1",
+     "title": "Hola",
+     "text": "Texto provisional. Cuenta aquí quién eres, qué te mueve y qué guardas en esta cámara.",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "album",
+   "title": "ALBUM",
+   "kind": "list",
+   "status": "published",
+   "parent": "",
+   "intro": "Fotografías organizadas en álbumes.",
+   "items": []
+  },
+  {
+   "id": "album-01",
+   "title": "Álbum 01",
+   "kind": "album",
+   "status": "published",
+   "parent": "album",
+   "intro": "",
+   "items": [
+    {
+     "id": "p1",
+     "title": "Foto 001",
+     "text": "Pie de foto provisional.",
+     "img": "media/demo-1.svg",
+     "status": "published"
+    },
+    {
+     "id": "p2",
+     "title": "Foto 002",
+     "text": "Pie de foto provisional.",
+     "img": "media/demo-2.svg",
+     "status": "published"
+    },
+    {
+     "id": "p3",
+     "title": "Foto 003",
+     "text": "Pie de foto provisional.",
+     "img": "media/demo-3.svg",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "album-02",
+   "title": "Álbum 02",
+   "kind": "album",
+   "status": "published",
+   "parent": "album",
+   "intro": "",
+   "items": [
+    {
+     "id": "p4",
+     "title": "Foto 004",
+     "text": "Pie de foto provisional.",
+     "img": "media/demo-4.svg",
+     "status": "published"
+    },
+    {
+     "id": "p5",
+     "title": "Foto 005",
+     "text": "Pie de foto provisional.",
+     "img": "media/demo-5.svg",
+     "status": "published"
+    },
+    {
+     "id": "p6",
+     "title": "Foto 006",
+     "text": "Pie de foto provisional.",
+     "img": "media/demo-6.svg",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "title": "VIDEO",
+   "kind": "video",
+   "status": "published",
+   "parent": "",
+   "intro": "Vlogs y videos. OK carga el video; nunca se reproduce solo.",
+   "items": [
+    {
+     "id": "v1",
+     "title": "Vlog 01",
+     "text": "Agrega una URL de YouTube o sube un archivo de video desde el Control Center.",
+     "img": "media/demo-7.svg",
+     "url": "",
+     "status": "published"
+    },
+    {
+     "id": "v2",
+     "title": "Vlog 02",
+     "text": "Descripción provisional.",
+     "img": "media/demo-8.svg",
+     "url": "",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "title": "MUSIC",
+   "kind": "list",
+   "status": "published",
+   "parent": "",
+   "intro": "Música, artistas y descubrimientos.",
+   "items": [
+    {
+     "id": "m1",
+     "title": "Artista 1",
+     "text": "Por qué me gusta. Texto provisional.",
+     "status": "published"
+    },
+    {
+     "id": "m2",
+     "title": "Artista 2",
+     "text": "Descubrimiento reciente. Texto provisional.",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "art",
+   "title": "ART",
+   "kind": "list",
+   "status": "published",
+   "parent": "",
+   "intro": "Lo que hago con las manos y el cuerpo.",
+   "items": [
+    {
+     "id": "r1",
+     "title": "Teatro",
+     "text": "Texto provisional.",
+     "status": "published"
+    },
+    {
+     "id": "r2",
+     "title": "Actuación",
+     "text": "Texto provisional.",
+     "status": "published"
+    },
+    {
+     "id": "r3",
+     "title": "Cine",
+     "text": "Texto provisional.",
+     "status": "published"
+    },
+    {
+     "id": "r4",
+     "title": "Escritura",
+     "text": "Texto provisional.",
+     "status": "published"
+    },
+    {
+     "id": "r5",
+     "title": "Fotografía",
+     "text": "Texto provisional.",
+     "status": "published"
+    },
+    {
+     "id": "r6",
+     "title": "Guitarra",
+     "text": "Texto provisional.",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "PROJECTS",
+   "kind": "list",
+   "status": "published",
+   "parent": "",
+   "intro": "Archivo de proyectos personales.",
+   "items": [
+    {
+     "id": "j1",
+     "title": "Proyecto 1",
+     "text": "Descripción provisional.",
+     "url": "",
+     "status": "published"
+    },
+    {
+     "id": "j2",
+     "title": "Proyecto 2",
+     "text": "Descripción provisional.",
+     "url": "",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "title": "NOTES",
+   "kind": "notes",
+   "status": "published",
+   "parent": "",
+   "intro": "Pensamientos y diario.",
+   "items": [
+    {
+     "id": "n1",
+     "title": "Nota 001",
+     "text": "Texto provisional de diario.",
+     "status": "published"
+    },
+    {
+     "id": "n2",
+     "title": "Nota 002",
+     "text": "Otro pensamiento provisional.",
+     "status": "published"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "title": "CONTACT",
+   "kind": "contact",
+   "status": "published",
+   "parent": "",
+   "intro": "Redes y contacto.",
+   "items": [
+    {
+     "id": "c1",
+     "title": "Correo",
+     "text": "Reemplaza este dato.",
+     "url": "",
+     "status": "published"
+    },
+    {
+     "id": "c2",
+     "title": "Instagram",
+     "text": "Reemplaza este dato.",
+     "url": "",
+     "status": "published"
+    }
+   ]
+  }
+ ]
+}

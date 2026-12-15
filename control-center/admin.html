@@ -1,0 +1,57 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RUIIDOTIBIO CONTROL CENTER</title>
+<style>
+body{margin:0;font:14px system-ui,Arial;background:#e9ebee;color:#1d2024}
+header{background:#25272b;color:#fff;padding:8px 14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:2}
+header b{margin-right:auto}header span{color:#9fd;margin-right:8px}
+button{font:inherit;padding:5px 10px;border:1px solid #888;background:#fff;border-radius:3px;cursor:pointer}
+button.p{background:#1f5fa8;color:#fff;border-color:#1f5fa8}button.on{outline:2px solid #6cf}.d{color:#a11}
+#app{display:grid;grid-template-columns:270px 1fr;gap:14px;padding:14px}@media(max-width:800px){#app{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #c5c8cd;padding:10px;margin-bottom:10px}
+label{display:block;margin:6px 0 2px;font-weight:600}label>input,label>textarea,label>select{display:block;width:100%;padding:5px;border:1px solid #aaa;font:400 14px system-ui;margin-top:2px}
+label>input[type=color]{width:80px;height:34px;padding:0}textarea{min-height:70px}
+ul{list-style:none;padding:0;margin:8px 0}li{display:flex;gap:4px;align-items:center;padding:3px}li a{flex:1;color:#123;text-decoration:none}li.on{background:#dbe9f7}
+.r{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.th{width:90px;height:68px;object-fit:cover;border:1px solid #aaa}pre{white-space:pre-wrap}
+</style>
+<header id="hd"></header><div id="app"></div>
+<script>
+const api=(u,o={})=>fetch(u,{...o,headers:{'X-RCC':'1',...o.headers}}).then(async r=>{const t=await r.text();if(!r.ok)throw new Error(t);try{return JSON.parse(t)}catch{return t}});
+const h=(t,p={},...k)=>{const e=document.createElement(t);let v;for(const[a,x]of Object.entries(p))a==='value'?v=x:a.startsWith('on')?e.addEventListener(a.slice(2),x):e.setAttribute(a,x);for(const c of k.flat())e.append(c?.nodeType?c:document.createTextNode(c??''));if(v!==undefined)e.value=v;return e};
+let D,sel='camera',tab='sections',dirty=false;const st=document.createElement('span');
+const mark=x=>{dirty=x;st.textContent=x?'● sin guardar':'✓ guardado'};
+const say=e=>alert(String(e.message||e).replace(/[{}"]|error:/g,''));
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark(1);draw()};
+const inp=(o,k,l,tp)=>h('label',{},l,h(tp==='area'?'textarea':'input',{...(tp==='area'?{}:{type:tp||'text'}),value:o[k]||'',oninput:e=>{o[k]=e.target.value;mark(1)}}));
+const sels=(o,k,l,opts,fn)=>h('label',{},l,h('select',{value:o[k]||'',onchange:e=>{o[k]=e.target.value;mark(1);fn&&fn()}},opts.map(x=>h('option',{value:x[0]},x[1]))));
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'pagina';
+const ST=[['published','Publicado'],['draft','Borrador (oculto)']];
+async function save(){try{await api('/api/content',{method:'PUT',body:JSON.stringify(D)});mark(0)}catch(e){say(e);throw e}}
+async function up(f,it){try{const r=await api('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f});if(r.type==='image'){it.img=r.path;it.thumb=r.thumb}else it.url=r.path;mark(1);draw()}catch(e){say(e)}}
+function addSec(){const t=prompt('Título de la nueva página');if(!t)return;let b=slug(t),id=b,n=2;while(D.sections.some(s=>s.id===id))id=b+'-'+n++;
+ D.sections.push({id,title:t,kind:'list',status:'draft',parent:'',intro:'',items:[]});sel=id;mark(1);draw()}
+function delSec(s){if(!confirm('¿Eliminar "'+s.title+'" y sus subpáginas?'))return;D.sections=D.sections.filter(x=>x.id!==s.id&&x.parent!==s.id);sel=D.sections[0]?.id;mark(1);draw()}
+function itemCard(s,it,i){const f=h('input',{type:'file',accept:'image/*,video/mp4,video/webm',onchange:e=>e.target.files[0]&&up(e.target.files[0],it)});
+ return h('div',{class:'card'},inp(it,'title','Título'),inp(it,'text','Texto','area'),inp(it,'url','URL (video, enlace o mailto:)'),
+  h('label',{},'Imagen (subir o reemplazar)'),h('div',{class:'r'},it.img?h('img',{class:'th',src:'/media/'+(it.thumb||it.img).replace('media/','')}):'',f,it.img?h('button',{class:'d',onclick:()=>{it.img=it.thumb='';mark(1);draw()}},'Quitar imagen'):''),
+  sels(it,'status','Estado',ST),h('div',{class:'r',style:'margin-top:8px'},h('button',{onclick:()=>mv(s.items,i,-1)},'↑'),h('button',{onclick:()=>mv(s.items,i,1)},'↓'),h('button',{class:'d',onclick:()=>{if(confirm('¿Eliminar elemento?')){s.items.splice(i,1);mark(1);draw()}}},'Eliminar')))}
+function editor(s){const par=[['','(nivel principal)'],...D.sections.filter(x=>x.id!==s.id&&!x.parent).map(x=>[x.id,x.title])];
+ return h('div',{},h('div',{class:'card'},h('b',{},'Página: '+s.id),inp(s,'title','Título'),sels(s,'kind','Tipo',[['cover','Portada'],['text','Texto'],['list','Lista'],['album','Álbum (galería)'],['video','Video'],['music','Música'],['notes','Notas'],['contact','Contacto']]),
+  sels(s,'parent','Subsección de',par),sels(s,'status','Estado',ST),inp(s,'intro','Introducción','area'),h('button',{class:'d',onclick:()=>delSec(s)},'Eliminar página')),
+  s.items.map((it,i)=>itemCard(s,it,i)),h('button',{class:'p',onclick:()=>{s.items.push({id:Math.random().toString(36).slice(2,8),title:'Nuevo',text:'',status:'draft'});mark(1);draw()}},'+ Añadir elemento'))}
+async function view(){
+ if(tab==='sections'){const s=D.sections.find(x=>x.id===sel);return [h('div',{},h('div',{class:'card'},h('b',{},'Páginas y menú (orden = navegación)'),
+  h('ul',{},D.sections.map((x,i)=>h('li',{class:x.id===sel?'on':''},h('a',{href:'#',onclick:e=>{e.preventDefault();sel=x.id;draw()}},(x.parent?'↳ ':'')+x.title+(x.status==='draft'?' (borrador)':'')),h('button',{onclick:()=>mv(D.sections,i,-1)},'↑'),h('button',{onclick:()=>mv(D.sections,i,1)},'↓')))),
+  h('button',{class:'p',onclick:addSec},'+ Nueva página'))),s?editor(s):h('p',{},'Selecciona una página')]}
+ if(tab==='theme')return [h('div',{class:'card'},h('b',{},'Sitio'),inp(D.meta,'title','Nombre'),inp(D.meta,'subtitle','Subtítulo')),
+  h('div',{class:'card'},h('b',{},'Apariencia'),inp(D.theme,'body','Cuerpo (metal)','color'),inp(D.theme,'plastic','Plástico negro','color'),inp(D.theme,'lcd','Fondo LCD','color'),inp(D.theme,'ink','Texto LCD','color'),sels(D.theme,'font','Tipografía',[['mono','Monoespaciada'],['sans','Sans'],['serif','Serif']]))];
+ if(tab==='media'){const m=await api('/api/media');return [h('div',{class:'card'},h('b',{},'Archivos (los no usados no se publican)'),h('ul',{},m.map(x=>h('li',{},h('a',{href:'/media/'+x.f,target:'_blank'},x.f+(x.used?'':' — sin usar')),h('button',{class:'d',onclick:async()=>{if(confirm('¿Eliminar '+x.f+'?')){await api('/api/media?f='+encodeURIComponent(x.f),{method:'DELETE'});draw()}}},'Eliminar')))))]}
+ if(tab==='history'){const l=await api('/api/history');return [h('div',{class:'card'},h('b',{},'Historial y copias de seguridad'),h('p',{},h('button',{class:'p',onclick:async()=>{await save();await api('/api/backup',{method:'POST'});draw()}},'Crear copia ahora')),
+  h('ul',{},l.map(f=>h('li',{},h('span',{style:'flex:1'},f),h('button',{onclick:async()=>{if(confirm('¿Restaurar '+f+'? (se guarda copia del estado actual)')){await api('/api/restore?f='+encodeURIComponent(f),{method:'POST'});D=await api('/api/content');mark(0);draw()}}},'Restaurar')))))]}}
+async function draw(){const hd=document.getElementById('hd');hd.replaceChildren(h('b',{},'RUIIDOTIBIO CONTROL CENTER'),st,
+ ...[['sections','Páginas'],['theme','Apariencia'],['media','Medios'],['history','Historial']].map(([k,l])=>h('button',{class:tab===k?'on':'',onclick:()=>{tab=k;draw()}},l)),
+ h('button',{class:'p',onclick:()=>save().catch(()=>0)},'Guardar'),h('button',{onclick:async()=>{await save();window.open('/preview/')}},'Vista previa'),
+ h('button',{onclick:async()=>{try{await save();alert((await api('/api/build',{method:'POST'})).out)}catch(e){say(e)}}},'Generar sitio'),
+ h('a',{href:'/api/export',style:'color:#fff'},'Exportar'),h('label',{style:'color:#fff;margin:0'},'Importar ',h('input',{type:'file',accept:'.json',style:'display:none',onchange:async e=>{try{await api('/api/content',{method:'PUT',body:await e.target.files[0].text()});D=await api('/api/content');mark(0);draw()}catch(x){say(x)}}})));
+ document.getElementById('app').replaceChildren(...(await view()))}
+window.onbeforeunload=()=>dirty||undefined;
+api('/api/content').then(d=>{D=d;mark(0);draw()});
+</script></html>
