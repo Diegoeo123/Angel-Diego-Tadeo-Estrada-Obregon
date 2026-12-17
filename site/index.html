@@ -1,25 +1,50 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RUIIDOTIBIO — DIGITAL LIFE ARCHIVE</title><link rel="stylesheet" href="style.css"></head>
+<title>RUIIDOTIBIO — DIGITAL LIFE ARCHIVE</title>
+<meta name="description" content="RUIIDOTIBIO — Archivo digital personal en forma de cámara compacta retro.">
+<meta name="theme-color" content="#1c1d20">
+<link rel="canonical" href="https://diegoeo.lat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RUIIDOTIBIO">
+<meta property="og:title" content="RUIIDOTIBIO — DIGITAL LIFE ARCHIVE">
+<meta property="og:description" content="RUIIDOTIBIO — Archivo digital personal en forma de cámara compacta retro.">
+<meta property="og:url" content="https://diegoeo.lat/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RUIIDOTIBIO — DIGITAL LIFE ARCHIVE">
+<meta name="twitter:description" content="RUIIDOTIBIO — Archivo digital personal en forma de cámara compacta retro.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css"></head>
 <body>
-<main class="cam" aria-label="Cámara digital RUIIDOTIBIO">
- <i class="shut"></i><i class="dial"></i><i class="lug"></i><i class="grip"></i>
- <div class="top"><div><span class="brand" id="brand">RUIIDOTIBIO</span><small>DIGITAL LIFE ARCHIVE</small></div><i class="grille"></i><span class="mp">5.0 MEGA PIXELS</span></div>
+<main class="cam" id="cam" aria-label="Cámara digital RUIIDOTIBIO">
+ <button class="shut" type="button" data-k="shut" aria-label="Disparador" title="Disparador"></button>
+ <i class="dial" aria-hidden="true"></i><i class="lug" aria-hidden="true"></i><i class="grip" aria-hidden="true"></i>
+ <div class="top">
+  <div><span class="brand" id="brand">RUIIDOTIBIO</span><small id="sub">DIGITAL LIFE ARCHIVE</small></div>
+  <button class="grille" type="button" data-k="snd" aria-label="Activar o silenciar sonidos retro" title="Sonidos retro (S)"></button>
+  <span class="mp">5.0 MEGA PIXELS</span>
+ </div>
  <div class="body">
-  <div class="left"><div class="frame"><div id="lcd" aria-live="polite"></div><p id="hint">Presiona POWER para encender</p></div><p class="lbl">TFT COLOR LCD · MEMORY CARD · 3× ZOOM</p></div>
-  <div class="ctl">
-   <div class="row"><button class="b pw" data-k="pw" aria-label="Power">POWER<i></i></button><button class="b" data-k="mode">MODE</button></div>
-   <div class="zr"><button class="b" data-k="zout" aria-label="Zoom W">W</button><span>ZOOM</span><button class="b" data-k="zin" aria-label="Zoom T">T</button></div>
-   <div class="dp">
-    <button class="b" data-k="up" aria-label="Arriba" style="grid-area:1/2">▲</button>
-    <button class="b" data-k="left" aria-label="Izquierda" style="grid-area:2/1">◀</button>
-    <button class="b ok" data-k="ok" style="grid-area:2/2">OK</button>
-    <button class="b" data-k="right" aria-label="Derecha" style="grid-area:2/3">▶</button>
-    <button class="b" data-k="down" aria-label="Abajo" style="grid-area:3/2">▼</button>
+  <div class="left">
+   <div class="frame">
+    <div id="lcd" role="region" aria-live="polite" aria-label="Pantalla LCD"></div>
+    <button id="hint" type="button" data-k="pw" aria-label="Encender cámara"><span>Presiona POWER o toca aquí para encender</span></button>
    </div>
-   <div class="row"><button class="b" data-k="menu">MENU</button><button class="b" data-k="disp">DISP</button></div>
-   <p class="keys">Teclado: flechas, Enter = OK, Esc = MENU, M = MODE, D = DISP, +/− = ZOOM, P = POWER</p>
+   <p class="lbl">TFT COLOR LCD · MEMORY CARD · 3× ZOOM</p>
+  </div>
+  <div class="ctl">
+   <div class="row"><button class="b pw" type="button" data-k="pw" aria-label="Encender o apagar">POWER<i></i></button><button class="b" type="button" data-k="mode" aria-label="Cambiar modo">MODE</button></div>
+   <div class="zr"><button class="b" type="button" data-k="zout" aria-label="Alejar zoom W">W</button><span>ZOOM</span><button class="b" type="button" data-k="zin" aria-label="Acercar zoom T">T</button></div>
+   <div class="dp" role="group" aria-label="Controles de dirección">
+    <button class="b" type="button" data-k="up" aria-label="Arriba" style="grid-area:1/2">▲</button>
+    <button class="b" type="button" data-k="left" aria-label="Izquierda" style="grid-area:2/1">◀</button>
+    <button class="b ok" type="button" data-k="ok" aria-label="Aceptar OK" style="grid-area:2/2">OK</button>
+    <button class="b" type="button" data-k="right" aria-label="Derecha" style="grid-area:2/3">▶</button>
+    <button class="b" type="button" data-k="down" aria-label="Abajo" style="grid-area:3/2">▼</button>
+   </div>
+   <div class="row"><button class="b" type="button" data-k="menu" aria-label="Menú o volver">MENU</button><button class="b" type="button" data-k="disp" aria-label="Mostrar u ocultar info en pantalla">DISP</button></div>
+   <p class="keys">Pantalla táctil o botones · Teclado: flechas, Enter = OK, Esc = MENU, M = MODE, D = DISP, +/− = ZOOM, S = SONIDO, P = POWER</p>
   </div>
  </div>
 </main>
+<!--NOSCRIPT-->
 <script src="app.js"></script></body></html>

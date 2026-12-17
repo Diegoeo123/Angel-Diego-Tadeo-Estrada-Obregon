@@ -37,9 +37,10 @@ http.createServer(async(q,r)=>{try{
  if(p==='/api/media'&&m==='DELETE'){const f=u.searchParams.get('f')||'';if(!/^[\w.-]+$/.test(f))throw new Error('Nombre inválido');fs.rmSync(path.join(MD,f),{force:true});return json(r,200,{ok:1})}
  if(p==='/api/upload'&&m==='POST'){
   const name=path.basename(u.searchParams.get('name')||'file').replace(/[^\w.-]/g,'_'),ext=path.extname(name).toLowerCase();
-  if(!['.jpg','.jpeg','.png','.webp','.gif','.mp4','.webm'].includes(ext))throw new Error('Tipo de archivo no permitido');
+  if(!['.jpg','.jpeg','.png','.webp','.gif','.mp4','.webm','.mp3','.ogg','.wav','.m4a'].includes(ext))throw new Error('Tipo de archivo no permitido');
   const buf=await body(q,80e6),id=Date.now().toString(36)+'-'+path.basename(name,ext);
   if(['.mp4','.webm'].includes(ext)){fs.writeFileSync(path.join(MD,id+ext),buf);return json(r,200,{type:'video',path:'media/'+id+ext})}
+  if(['.mp3','.ogg','.wav','.m4a'].includes(ext)){fs.writeFileSync(path.join(MD,id+ext),buf);return json(r,200,{type:'audio',path:'media/'+id+ext})}
   if(sharp&&ext!=='.gif'){await sharp(buf).rotate().resize({width:1600,withoutEnlargement:true}).webp({quality:80}).toFile(path.join(MD,id+'.webp'));
    await sharp(buf).rotate().resize({width:480}).webp({quality:70}).toFile(path.join(MD,id+'-t.webp'));return json(r,200,{type:'image',path:`media/${id}.webp`,thumb:`media/${id}-t.webp`})}
   fs.writeFileSync(path.join(MD,id+ext),buf);return json(r,200,{type:'image',path:'media/'+id+ext,thumb:'media/'+id+ext,note:sharp?'':'sin optimizar (instala sharp: npm install)'})}

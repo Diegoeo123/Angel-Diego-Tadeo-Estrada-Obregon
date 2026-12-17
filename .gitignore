@@ -1,4 +1,5 @@
-node_modules
-dist
-content/_history
-.env
+node_modules/
+dist/
+content/_history/
+content/.admin-token
+.DS_Store

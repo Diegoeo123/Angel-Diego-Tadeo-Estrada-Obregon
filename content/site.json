@@ -1,7 +1,9 @@
 {
  "meta": {
   "title": "RUIIDOTIBIO",
-  "subtitle": "no mas los que saben"
+  "subtitle": "no mas los que saben",
+  "domain": "diegoeo.lat",
+  "description": "RUIIDOTIBIO — Archivo personal de Diego Estrada: imágenes, música, proyectos, notas y fragmentos."
  },
  "theme": {
   "body": "#c9cbcf",
@@ -126,7 +128,7 @@
   {
    "id": "music",
    "title": "MUSIC / SOUND FILES",
-   "kind": "list",
+   "kind": "music",
    "status": "published",
    "parent": "",
    "intro": "Una selección de música que acompaña este archivo.\n\nArtistas, canciones y sonidos que aparecen constantemente por aquí. Algunas canciones se quedan por mucho tiempo; otras simplemente llegan en el momento indicado.",
